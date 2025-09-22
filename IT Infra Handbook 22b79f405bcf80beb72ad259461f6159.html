@@ -1,0 +1,689 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>IT Infra Handbook</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(128, 125, 120, 1);
+	fill: rgba(128, 125, 120, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(204, 121, 47, 1);
+	fill: rgba(204, 121, 47, 1);
+}
+.highlight-yellow {
+	color: rgba(195, 148, 67, 1);
+	fill: rgba(195, 148, 67, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(179, 84, 136, 1);
+	fill: rgba(179, 84, 136, 1);
+}
+.highlight-red {
+	color: rgba(201, 85, 73, 1);
+	fill: rgba(201, 85, 73, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(128, 125, 120, 1);
+	fill: rgba(128, 125, 120, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(204, 121, 47, 1);
+	fill: rgba(204, 121, 47, 1);
+}
+.block-color-yellow {
+	color: rgba(195, 148, 67, 1);
+	fill: rgba(195, 148, 67, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(179, 84, 136, 1);
+	fill: rgba(179, 84, 136, 1);
+}
+.block-color-red {
+	color: rgba(201, 85, 73, 1);
+	fill: rgba(201, 85, 73, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="22b79f40-5bcf-80be-b72a-d259461f6159" class="page sans"><header><img class="page-cover-image" src="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/Media.jpeg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">📕</span></div><h1 class="page-title">IT Infra Handbook</h1><p class="page-description"></p></header><div class="page-body"><figure id="27379f40-5bcf-8010-bc76-ef28c095403d"><a href="https://github.com/Ransc0rp1on/" class="block-color-purple bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Ransc0rp1on - Overview</div><div class="bookmark-description">CEHv12 | VAPT Analyst @cyraacs | CTF Developer @vulncon | Red teaming | Wi-Fi Pen testing | VMDR | IT Infra and Cloud - Ransc0rp1on</div></div><div class="bookmark-href"><img src="https://github.com/fluidicon.png" class="icon bookmark-icon"/>https://github.com/Ransc0rp1on/</div></div><img src="https://avatars.githubusercontent.com/u/179111543?v=4?s=400" class="bookmark-image"/></a></figure><figure id="24779f40-5bcf-8087-80b6-ddbd6b028a95" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/Grey%20Box%20Automation%2024779f405bcf808780b6ddbd6b028a95.html"><span class="icon">🪛</span>Grey Box Automation</a></figure><figure id="24c79f40-5bcf-80e7-ba35-def15c7c8719" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/Excel%20File%20Merge%2024c79f405bcf80e7ba35def15c7c8719.html"><span class="icon">🪛</span>Excel File Merge </a></figure><figure id="22b79f40-5bcf-808b-9224-f66ba98de6d7" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/Resource%20Exploits%2022b79f405bcf808b9224f66ba98de6d7.html"><span class="icon">🕵️‍♂️</span>Resource Exploits</a></figure><p id="24c79f40-5bcf-80b0-a003-d4cdb243003b" class=""><a href="https://ransc0rp1on.github.io/EPSS-Score-Calculator/">https://ransc0rp1on.github.io/EPSS-Score-Calculator/</a></p><figure id="25679f40-5bcf-80fc-b0b4-ddec2356d762" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/WiFi%20PT%2025679f405bcf80fcb0b4ddec2356d762.html"><span class="icon">📶</span>WiFi PT </a></figure><h1 id="22b79f40-5bcf-8022-96e7-da7820f42101" class="block-color-blue">Vulnerabilities</h1><figure id="22b79f40-5bcf-8044-8d1b-dba167909416" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/1%20HTTP%20Proxy%20CONNECT%20Loop%20DoS%2022b79f405bcf80448d1bdba167909416.html"><span class="icon">👉</span>1. HTTP Proxy CONNECT Loop DoS</a></figure><figure id="22b79f40-5bcf-8058-9dff-c19f1fccae86" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/2%20SNMP%20DOS%20and%20SNMP%20Public%2022b79f405bcf80589dffc19f1fccae86.html"><span class="icon">👉</span>2. SNMP DOS and SNMP Public</a></figure><figure id="22b79f40-5bcf-8040-9ae6-ccb36f4f5b56" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/3%20MTA%20Open%20Mail%20Relaying%2022b79f405bcf80409ae6ccb36f4f5b56.html"><span class="icon">👉</span>3.MTA Open Mail Relaying</a></figure><figure id="22b79f40-5bcf-80d4-8849-c183acc59dca" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/4%20ICMP%20Timestamp%20Disclosure%20POC%20(CVE-1999-0524)%2022b79f405bcf80d48849c183acc59dca.html"><span class="icon">👉</span>4.ICMP Timestamp Disclosure POC (CVE-1999-0524)</a></figure><figure id="22b79f40-5bcf-8045-a4a6-eb84ba399e91" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/5%20Treck%20TCP%20IP%20stack%20multiple%20vulnerabilities%20(Rip%2022b79f405bcf8045a4a6eb84ba399e91.html"><span class="icon">👉</span>5.Treck TCP/IP stack multiple vulnerabilities. (Ripple20)</a></figure><figure id="22b79f40-5bcf-80f5-8991-cd2813d94259" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/6%20Redis%20Server%20Unprotected%20by%20Password%20Authenticat%2022b79f405bcf80f58991cd2813d94259.html"><span class="icon">👉</span>6.Redis Server Unprotected by Password Authentication</a></figure><figure id="22b79f40-5bcf-80cd-9a57-ef07ad168beb" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/7%20Multiple%20Ethernet%20Driver%20Frame%20Padding%20Informati%2022b79f405bcf80cd9a57ef07ad168beb.html"><span class="icon">👉</span>7.Multiple Ethernet Driver Frame Padding Information Disclosure (Etherleak)</a></figure><figure id="22b79f40-5bcf-80e0-8d4a-e2365236c9ea" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/8%20Host%20Logical%20Network%20Segregation%20Weakness%2022b79f405bcf80e08d4ae2365236c9ea.html"><span class="icon">👉</span>8.Host Logical Network Segregation Weakness </a></figure><figure id="22b79f40-5bcf-802c-9c70-e67c4e787384" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/9%20Apache%20Log4j%202%2015%200%20Remote%20Code%20Execution%20(Windo%2022b79f405bcf802c9c70e67c4e787384.html"><span class="icon">👉</span>9.Apache Log4j &lt; 2.15.0 Remote Code Execution (Windows)</a></figure><figure id="22b79f40-5bcf-8023-8874-d885d8f6040f" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/10%20NFS%20Shares%20World%20Readable%2022b79f405bcf80238874d885d8f6040f.html"><span class="icon">👉</span>10.NFS Shares World Readable</a></figure><figure id="22b79f40-5bcf-8079-83c0-c4c7c0b90433" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/11%20Unencrypted%20Telnet%20Server%2022b79f405bcf807983c0c4c7c0b90433.html"><span class="icon">👉</span>11.Unencrypted Telnet Server</a></figure><figure id="23079f40-5bcf-801a-98c1-d58b5b14aa10" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/12%20DNS%20Server%20Zone%20Transfer%20Information%20Disclosure%2023079f405bcf801a98c1d58b5b14aa10.html"><span class="icon">👉</span>12.DNS Server Zone Transfer Information Disclosure (AXFR)</a></figure><figure id="23379f40-5bcf-80e1-a236-fd4505738b1f" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/13%20SSH%20Known%20Hard%20Coded%20Private%20Keys%2023379f405bcf80e1a236fd4505738b1f.html"><span class="icon">👉</span>13.SSH Known Hard Coded Private Keys</a></figure><figure id="23879f40-5bcf-80df-8191-c915cc8389ab" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/14%20IP%20Forwarding%20Enabled%2023879f405bcf80df8191c915cc8389ab.html"><span class="icon">👉</span>14.IP Forwarding Enabled</a></figure><figure id="24779f40-5bcf-802b-b1ad-fe487b7ec745" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/15%20IPMI%20v2%200%20Password%20Hash%20Disclosure%2024779f405bcf802bb1adfe487b7ec745.html"><span class="icon">👉</span>15.IPMI v2.0 Password Hash Disclosure</a></figure><figure id="26479f40-5bcf-8022-b272-fae0e164f388" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/16%20Windows%20Speculative%20Execution%20Configuration%20Che%2026479f405bcf8022b272fae0e164f388.html"><span class="icon">👉</span>16.Windows Speculative Execution Configuration Check</a></figure><figure id="26479f40-5bcf-80ce-9947-d49e3b80bd89" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/17%20SMB%20Signing%20not%20required%2026479f405bcf80ce9947d49e3b80bd89.html"><span class="icon">👉</span>17. SMB Signing not required</a></figure><figure id="26479f40-5bcf-80d7-b1d6-d4af0ab396a7" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/18%20Windows%20Defender%20Antimalware%20Antivirus%20Signatur%2026479f405bcf80d7b1d6d4af0ab396a7.html"><span class="icon">👉</span>18. Windows Defender Antimalware/Antivirus Signature Definition Check</a></figure><figure id="26479f40-5bcf-80cd-8955-da657b625135" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/19%20Wazuh%20Server%204%204%200%204%209%201%20RCE%2026479f405bcf80cd8955da657b625135.html"><span class="icon">👉</span>19. Wazuh Server 4.4.0 &lt; 4.9.1 RCE</a></figure><figure id="27379f40-5bcf-8025-9eac-c2bfb6bd7125" class="link-to-page"><a href="IT%20Infra%20Handbook%2022b79f405bcf80beb72ad259461f6159/20%20F5%20Networks%20BIG-IP%20Slowloris%20denial-of-service%20%2027379f405bcf80259eacc2bfb6bd7125.html"><span class="icon">👉</span>20. F5 Networks BIG-IP : Slowloris denial-of-service attack vulnerability (K12636)</a></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"><hr/><details open="" style="padding-top:1em"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Resolved page comments</summary><div class="indented"><div><ul class="toggle"><li><div><span class="user" style="padding:0.2em"><img src="https://s3-us-west-2.amazonaws.com/public.notion-static.com/d382a63b-e85e-47e6-b468-01abc956840e/77534070.jpeg" class="icon user-icon"/><span><b>ransc0rp1on</b> <time style="font-size:0.8em">Jul 9, 2025, 4:50 PM</time></span></span></div><div style="padding:0.2em"><a href="https://ransc0rp1on.framer.website/">Ransc0rp1on</a> </div><div style="padding:0.3em"></div></li></ul></div><hr/></div></details></span></body></html>
